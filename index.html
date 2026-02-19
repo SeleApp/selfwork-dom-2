@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crea Articolo</title>
+</head>
+<body>
+  <h1>Generatore Articolo</h1>
+
+  <label for="titleInput">Titolo</label>
+  <input type="text" id="titleInput" />
+
+  <br /><br />
+
+  <label for="paragraphInput">Paragrafo</label>
+  <textarea id="paragraphInput" rows="6" cols="50"></textarea>
+
+  <br /><br />
+
+  <button id="createArticleBtn">Crea articolo</button>
+
+  <hr />
+
+  <section id="articlesContainer"></section>
+
+  <script>
+    const titleInput = document.getElementById('titleInput');
+    const paragraphInput = document.getElementById('paragraphInput');
+    const createArticleBtn = document.getElementById('createArticleBtn');
+    const articlesContainer = document.getElementById('articlesContainer');
+
+    createArticleBtn.addEventListener('click', () => {
+      const title = titleInput.value.trim();
+      const paragraph = paragraphInput.value.trim();
+
+      if (!title || !paragraph) {
+        alert('Attenzione: titolo e paragrafo sono obbligatori.');
+        return;
+      }
+
+      let date = new Date();
+      let formatDate = date.toLocaleDateString();
+
+      const article = document.createElement('article');
+
+      const articleTitle = document.createElement('h2');
+      articleTitle.textContent = title;
+
+      const articleDate = document.createElement('p');
+      articleDate.textContent = `Data di pubblicazione: ${formatDate}`;
+
+      const articleParagraph = document.createElement('p');
+      articleParagraph.textContent = paragraph;
+
+      article.appendChild(articleTitle);
+      article.appendChild(articleDate);
+      article.appendChild(articleParagraph);
+
+      articlesContainer.appendChild(article);
+
+      titleInput.value = '';
+      paragraphInput.value = '';
+    });
+  </script>
+</body>
+</html>
